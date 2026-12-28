@@ -130,33 +130,23 @@ Load one month, run checks and reconcile counts. No further build until written 
 3. Rule 3 compares by grade and R12 asks for the modal price. May we use Rule 3 and also show the modal comparison?
 4. Do you agree with the grade mapping in section 6, especially B, C and Discoloured?
 ## 16. "What it would fetch today" page
-For each lot still in storage:
+The page lists every lot still in cold storage, with rent, weight loss and interest each shown as a separate deduction.
 
 | Line | Calculation |
 |---|---|
-| Value before costs | original quintals x latest yard price |
-| Less weight loss | original quintals x 1% x (days held / 30) x latest yard price |
-| Less rent | Rs 180 x bags |
+| Value before costs | unsold quintals x latest yard price |
+| Less weight loss | unsold quintals x 1% x (days held / 30) x latest yard price |
+| Less rent | Rs 180 x bags (40 kg each) |
 | Less interest | buying value x 12% x days held / 365 |
 | **Net value today** | value before costs - weight loss - rent - interest |
 | Result on holding | net value today - buying value |
-| Against selling at once | net value today - (original quintals x yard price on purchase day) |
+| Against selling at once | net value today - (unsold quintals x yard price on purchase day) |
 
-The yard price follows the grade rule, plus 8% for stemless. The page shows the price date.
+The yard price follows the grade rule, plus 8% for stemless. The page shows the price date. Net value will be filled in once the Agmarknet prices are loaded.
 
-Worked example (illustrative figures only): 100 bags (40 qtl) bought at Rs 14,000 per qtl, held 180 days, latest price Rs 15,000, purchase-day yard price Rs 14,200.
+Actual costs for every unsold lot as at 30 November 2026: [cold_storage_lots.md](cold_storage_lots.md)
 
-| Line | Rs |
-|---|---|
-| Value before costs | 600,000 |
-| Weight loss (2.4 qtl) | -36,000 |
-| Rent | -18,000 |
-| Interest | -33,140 |
-| **Net value today** | **512,860** |
-| Result on holding (less 560,000) | -47,140 |
-| Against selling at once (less 568,000) | -55,140 |
-
-### Added assumptions (decision log)
+### Decision log additions
+- Rent, weight loss and interest terms are not in the client data files. We use BRD rule 5: Rs 180 per bag per season (up to 9 months), 1% a month and 12% a year on buying value.
 - "Today" means the latest date with a published yard price; costs run to that date.
 - Rent is charged in full per bag, not by days. Lots held over 9 months are flagged.
-
