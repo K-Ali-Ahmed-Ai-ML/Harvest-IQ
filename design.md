@@ -1,6 +1,6 @@
 # HarvestIQ Phase 1: Design Document
 **Client:** Sri Lakshmi Chilli Traders, Guntur | **Team:** 2 | **Status:** Draft for approval
-**Sent on:** 28/12/2026 | **Approved on:** ____
+**Sent on:** ____ | **Approved on:** ____
 
 ## 1. Goal
 Show, by variety, whether holding dry chilli in cold storage paid after rent, weight loss and interest (December 2025 to November 2026).
@@ -76,7 +76,11 @@ A missing file or column, or counts that do not reconcile, stops the run with a 
 - **Volume:** by variety, week and village
 
 ## 8. Public market data
-Dry chillies, Guntur APMC, from 1 December 2025 to the latest date available (analysis to 30 November 2026). Main source: CEDA Agri Market Data (copy of Agmarknet); latest weeks and checks from agmarknet.gov.in. Files are kept as downloaded, with source and date. Missing days are listed. Arrival units are checked. Public data is never edited by hand.
+- **Source used:** agmarknet.gov.in, "All Type of Report (All Grades)", Market Wise, Guntur APMC, Dry Chillies, downloaded 28-12-2026
+- **Coverage:** 234 trading days from 01-12-2025 to 24-12-2026; min, modal and max in Rs per quintal, arrivals in metric tonnes
+- **Missing days:** 45 weekdays have no data; they are listed by the pipeline. The previous trading day is used and counted
+- **Limitation:** no variety column, so current values use one price for all varieties. A variety-wise download is still needed
+- The file is kept exactly as downloaded. Public data is never edited by hand
 
 ## 9. Data findings to resolve
 | Finding | Proposed handling |
@@ -101,6 +105,8 @@ Dry chillies, Guntur APMC, from 1 December 2025 to the latest date available (an
 | 8 | No price on a day: previous trading day, counted | Client |
 | 9 | Y = stored, facility unknown; blank = sold directly | Client |
 | 10 | Stock sheet: rate per quintal, balance in bags; results by facility and total | Assumption; client |
+| 11 | A sale naming a storage is matched only to that storage | Assumption |
+| 12 | Until variety prices are loaded, all varieties use the all-variety price; results are provisional | Assumption |
 
 ## 11. Outputs, testing and rebuild
 - **Dashboard (Streamlit):** paid against market; cold storage results by lot, variety and facility, with total; margin by month
@@ -129,8 +135,10 @@ Load one month, run checks and reconcile counts. No further build until written 
 2. Where amount differs from quantity x rate, which should we trust?
 3. Rule 3 compares by grade and R12 asks for the modal price. May we use Rule 3 and also show the modal comparison?
 4. Do you agree with the grade mapping in section 6, especially B, C and Discoloured?
-## 16. "What it would fetch today" page
-The page lists every lot still in cold storage, with rent, weight loss and interest each shown as a separate deduction.
+5. Which Guntur market variety names should we compare Teja, 334 and 341 with?
+
+## 16. Cold storage terms and "what it would fetch today"
+Business Requirements Document v1.0, section 11, rule 5: "Holding cost: rent Rs 180 per bag per season (up to 9 months), weight loss 1 per cent a month, interest 12 per cent a year on the buying value." These terms are not in the ledger files. Rent beyond 9 months is not decided.
 
 | Line | Calculation |
 |---|---|
@@ -142,11 +150,8 @@ The page lists every lot still in cold storage, with rent, weight loss and inter
 | Result on holding | net value today - buying value |
 | Against selling at once | net value today - (unsold quintals x yard price on purchase day) |
 
-The yard price follows the grade rule, plus 8% for stemless. The page shows the price date. Net value will be filled in once the Agmarknet prices are loaded.
+The yard price follows the grade rule, plus 8% for stemless. "Today" is the latest price date, shown on the page. Lots not sold in the ledger at 30-11-2026 are assumed still in storage.
 
-Actual costs for every unsold lot as at 30 November 2026: [cold_storage_lots.md](cold_storage_lots.md)
+**Current draft:** 62 lots, 956 quintals. About 21,266 quintals of storage sales have no matching purchase, so this list may change.
 
-### Decision log additions
-- Rent, weight loss and interest terms are not in the client data files. We use BRD rule 5: Rs 180 per bag per season (up to 9 months), 1% a month and 12% a year on buying value.
-- "Today" means the latest date with a published yard price; costs run to that date.
-- Rent is charged in full per bag, not by days. Lots held over 9 months are flagged.
+Values for every lot (provisional): [cold_storage_lots.md](cold_storage_lots.md)
