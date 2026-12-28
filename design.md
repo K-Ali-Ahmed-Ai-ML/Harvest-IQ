@@ -1,6 +1,6 @@
 # HarvestIQ Phase 1: Design Document
 **Client:** Sri Lakshmi Chilli Traders, Guntur | **Team:** 2 | **Status:** Draft for approval
-**Sent on:** ____ | **Approved on:** ____
+**Sent on:** 28/12/2026 | **Approved on:** ____
 
 ## 1. Goal
 Show, by variety, whether holding dry chilli in cold storage paid after rent, weight loss and interest (December 2025 to November 2026).
