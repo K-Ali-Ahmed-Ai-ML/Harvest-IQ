@@ -1,6 +1,6 @@
 # HarvestIQ Phase 1: Design Document
-**Client:** Sri Lakshmi Chilli Traders, Guntur | **Team:** 2 | **Status:** Draft for approval
-**Sent on:** 28/12/2026 | **Approved on:** ____
+**Client:** Sri Lakshmi Chilli Traders, Guntur | **Team:** 2 | **Status:** First slice approved
+**Sent on:** 28/12/2026 | **Approved on:** 28/12/2026
 
 ## 1. Goal
 Show, by variety, whether holding dry chilli in cold storage paid after rent, weight loss and interest (December 2025 to November 2026).
@@ -107,6 +107,7 @@ A missing file or column, or counts that do not reconcile, stops the run with a 
 | 10 | Stock sheet: rate per quintal, balance in bags; results by facility and total | Assumption; client |
 | 11 | A sale naming a storage is matched only to that storage | Assumption |
 | 12 | Until variety prices are loaded, all varieties use the all-variety price; results are provisional | Assumption |
+| 13 | The price report does not separate varieties. Cost terms are kept exactly as in BRD section 11, rule 5 | Client |
 
 ## 11. Outputs, testing and rebuild
 - **Dashboard (Streamlit):** paid against market; cold storage results by lot, variety and facility, with total; margin by month
@@ -128,7 +129,8 @@ A missing file or column, or counts that do not reconcile, stops the run with a 
 | Weight loss counted twice | Confirm whether sale weights are actual weighed weights |
 
 ## 14. First slice
-Load one month, run checks and reconcile counts. No further build until written approval.
+Load all twelve files with counts reconciled and join one month of public prices, on the test server.
+
 
 ## 15. Questions for approval
 1. Sales far exceed purchases. Was there opening stock on 1 December 2025, or are purchases missing?
